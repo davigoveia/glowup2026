@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Projeto Sem Face No Espelho ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,800;1,300&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loadingScreen" class="loading-screen">
+  <div class="loading-content">
+    <div class="loading-orb"></div>
+    <div class="loading-orb loading-orb--2"></div>
+    <div class="loading-orb loading-orb--3"></div>
+    <div class="loading-logo">
+      <span class="loading-emoji">✨</span>
+      <h1 class="loading-title">Projeto Sem Face<br/><em>No Espelho</em></h1>
+    </div>
+    <p class="loading-sub">Preparando sua jornada...</p>
+    <div class="loading-bar"><div class="loading-bar-fill" id="loadingBarFill"></div></div>
+  </div>
+</div>
+
+<!-- APP WRAPPER -->
+<div id="app" class="app" style="display:none">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span>✨</span>
+        <div>
+          <p class="sidebar-brand">Projeto</p>
+          <p class="sidebar-brand-sub">Sem Face</p>
+        </div>
+      </div>
+      <button class="sidebar-close" id="sidebarClose">✕</button>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="sidebar-avatar" id="sidebarAvatar">🌟</div>
+      <div>
+        <p class="sidebar-username" id="sidebarUsername">Minha Jornada</p>
+        <p class="sidebar-streak" id="sidebarStreak">🔥 0 dias seguidos</p>
+      </div>
+    </div>
+
+    <ul class="sidebar-nav">
+      <li><a href="#" class="nav-link active" data-page="dashboard"><span class="nav-icon">🏠</span> Dashboard</a></li>
+      <li><a href="#" class="nav-link" data-page="habits"><span class="nav-icon">✅</span> Hábitos</a></li>
+      <li><a href="#" class="nav-link" data-page="evolution"><span class="nav-icon">📈</span> Evolução</a></li>
+      <li><a href="#" class="nav-link" data-page="photos"><span class="nav-icon">📸</span> Fotos</a></li>
+      <li><a href="#" class="nav-link" data-page="diary"><span class="nav-icon">📖</span> Diário</a></li>
+      <li><a href="#" class="nav-link" data-page="studies"><span class="nav-icon">📚</span> Estudos</a></li>
+      <li><a href="#" class="nav-link" data-page="stats"><span class="nav-icon">📊</span> Estatísticas</a></li>
+      <li><a href="#" class="nav-link" data-page="settings"><span class="nav-icon">⚙️</span> Configurações</a></li>
+    </ul>
+
+    <div class="sidebar-quote" id="sidebarQuote">
+      "Cada dia é uma nova chance de ser melhor."
+    </div>
+  </nav>
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn">
+        <span></span><span></span><span></span>
+      </button>
+      <h2 class="topbar-title" id="topbarTitle">Dashboard</h2>
+      <button class="dark-toggle" id="darkToggle" title="Alternar tema">🌙</button>
+    </header>
+
+    <!-- PAGES -->
+
+    <!-- ===== DASHBOARD ===== -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-inner">
+
+        <div class="greeting-card">
+          <div class="greeting-text">
+            <p class="greeting-sub" id="greetingTime">Bom dia</p>
+            <h1 class="greeting-main" id="greetingName">Minha Jornada ✨</h1>
+            <p class="greeting-quote" id="motivationalQuote">Carregando sua frase do dia...</p>
+          </div>
+          <div class="greeting-visual">
+            <div class="greeting-circle">
+              <span id="greetingEmoji">🌅</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-stats-row">
+          <div class="stat-card stat-card--orange">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-info">
+              <p class="stat-value" id="dashStreak">0</p>
+              <p class="stat-label">Dias seguidos</p>
+            </div>
+          </div>
+          <div class="stat-card stat-card--green">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+              <p class="stat-value" id="dashHabitsToday">0/7</p>
+              <p class="stat-label">Hábitos hoje</p>
+            </div>
+          </div>
+          <div class="stat-card stat-card--blue">
+            <div class="stat-icon">💧</div>
+            <div class="stat-info">
+              <p class="stat-value" id="dashWater">0L</p>
+              <p class="stat-label">Água bebida</p>
+            </div>
+          </div>
+          <div class="stat-card stat-card--purple">
+            <div class="stat-icon">📚</div>
+            <div class="stat-info">
+              <p class="stat-value" id="dashStudyTime">0min</p>
+              <p class="stat-label">Estudos hoje</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily progress -->
+        <div class="progress-card">
+          <div class="progress-card-header">
+            <h3>Progresso do dia</h3>
+            <span class="progress-pct" id="dashProgressPct">0%</span>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="dashProgressBar" style="width:0%"></div>
+          </div>
+          <p class="progress-label" id="dashProgressLabel">Complete seus hábitos de hoje!</p>
+        </div>
+
+        <!-- Mood -->
+        <div class="mood-card">
+          <h3>Como você está hoje? 💭</h3>
+          <div class="mood-options" id="moodOptions">
+            <button class="mood-btn" data-mood="5" data-emoji="🤩" title="Incrível">🤩</button>
+            <button class="mood-btn" data-mood="4" data-emoji="😊" title="Bem">😊</button>
+            <button class="mood-btn" data-mood="3" data-emoji="😐" title="Ok">😐</button>
+            <button class="mood-btn" data-mood="2" data-emoji="😔" title="Baixo">😔</button>
+            <button class="mood-btn" data-mood="1" data-emoji="😩" title="Difícil">😩</button>
+          </div>
+        </div>
+
+        <!-- Water tracker -->
+        <div class="water-card">
+          <div class="water-header">
+            <h3>💧 Água (meta: 2L)</h3>
+            <span class="water-amount" id="waterAmount">0 / 8 copos</span>
+          </div>
+          <div class="water-glasses" id="waterGlasses"></div>
+          <div class="water-bar-track">
+            <div class="water-bar-fill" id="waterBarFill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Consistency calendar -->
+        <div class="calendar-card">
+          <h3>📅 Consistência — últimos 30 dias</h3>
+          <div class="consistency-grid" id="consistencyGrid"></div>
+          <div class="consistency-legend">
+            <span class="legend-box legend-0"></span><span>0%</span>
+            <span class="legend-box legend-50"></span><span>50%</span>
+            <span class="legend-box legend-100"></span><span>100%</span>
+          </div>
+        </div>
+
+        <!-- Weekly summary -->
+        <div class="weekly-card">
+          <h3>📆 Resumo semanal</h3>
+          <canvas id="weeklyChart" height="160"></canvas>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== HABITS ===== -->
+    <section class="page" id="page-habits">
+      <div class="page-inner">
+        <div class="page-header">
+          <h2 class="page-title">Hábitos de hoje 🌟</h2>
+          <p class="page-sub" id="habitsDate"></p>
+        </div>
+
+        <div class="habits-progress-row">
+          <div class="habits-pct" id="habitsPct">0%</div>
+          <div class="habits-progress-bar-track">
+            <div class="habits-progress-bar-fill" id="habitsProgressBarFill" style="width:0%"></div>
+          </div>
+          <p id="habitsCompletedLabel">0 de 0 concluídos</p>
+        </div>
+
+        <div id="habitsList" class="habits-list"></div>
+
+        <button class="add-habit-btn" id="addHabitBtn">+ Adicionar hábito</button>
+
+        <!-- ADD HABIT MODAL -->
+        <div class="modal-overlay" id="addHabitModal">
+          <div class="modal">
+            <h3>Novo Hábito ✨</h3>
+            <input class="modal-input" type="text" id="habitNameInput" placeholder="Nome do hábito..." />
+            <select class="modal-input" id="habitCategoryInput">
+              <option value="saude">🏃 Saúde & Corpo</option>
+              <option value="mente">🧠 Mente & Foco</option>
+              <option value="estudo">📚 Estudos</option>
+              <option value="habito">⭐ Hábito Geral</option>
+            </select>
+            <input class="modal-input" type="text" id="habitIconInput" placeholder="Emoji (ex: 💪)" />
+            <div class="modal-btns">
+              <button class="btn-cancel" id="cancelHabit">Cancelar</button>
+              <button class="btn-confirm" id="confirmHabit">Adicionar</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== EVOLUTION ===== -->
+    <section class="page" id="page-evolution">
+      <div class="page-inner">
+        <div class="page-header">
+          <h2 class="page-title">Sua evolução 📈</h2>
+          <p class="page-sub">Acompanhe seu progresso ao longo do tempo</p>
+        </div>
+
+        <div class="evo-stats-grid" id="evoStatsGrid"></div>
+
+        <div class="chart-card">
+          <h3>📊 Hábitos por semana</h3>
+          <canvas id="evolutionWeekChart" height="180"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h3>🏆 Top hábitos (consistência)</h3>
+          <div id="topHabits"></div>
+        </div>
+
+        <div class="chart-card">
+          <h3>⚠️ Hábitos a melhorar</h3>
+          <div id="worstHabits"></div>
+        </div>
+
+        <div class="chart-card">
+          <h3>📆 Progresso mensal</h3>
+          <canvas id="monthlyChart" height="180"></canvas>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== PHOTOS ===== -->
+    <section class="page" id="page-photos">
+      <div class="page-inner">
+        <div class="page-header">
+          <h2 class="page-title">Evolução física 📸</h2>
+          <p class="page-sub">Registre sua transformação</p>
+        </div>
+
+        <button class="add-photo-btn" id="addPhotoBtn">📷 Adicionar foto do mês</button>
+
+        <div class="photos-timeline" id="photosTimeline">
+          <p class="empty-state">Nenhuma foto ainda. Comece registrando seu ponto de partida! 💪</p>
+        </div>
+
+        <!-- Compare slider -->
+        <div id="compareSection" style="display:none">
+          <div class="chart-card">
+            <h3>🔄 Comparar evolução</h3>
+            <div class="compare-controls">
+              <select id="compareFrom" class="modal-input"></select>
+              <span>→</span>
+              <select id="compareTo" class="modal-input"></select>
+            </div>
+            <div class="compare-display" id="compareDisplay"></div>
+          </div>
+        </div>
+
+        <!-- ADD PHOTO MODAL -->
+        <div class="modal-overlay" id="addPhotoModal">
+          <div class="modal">
+            <h3>Nova foto 📸</h3>
+            <select class="modal-input" id="photoMonthInput">
+              <option value="Jan">Janeiro</option><option value="Fev">Fevereiro</option>
+              <option value="Mar">Março</option><option value="Abr">Abril</option>
+              <option value="Mai">Maio</option><option value="Jun">Junho</option>
+              <option value="Jul">Julho</option><option value="Ago">Agosto</option>
+              <option value="Set">Setembro</option><option value="Out">Outubro</option>
+              <option value="Nov">Novembro</option><option value="Dez">Dezembro</option>
+            </select>
+            <input class="modal-input" type="file" id="photoFileInput" accept="image/*" />
+            <textarea class="modal-input" id="photoNoteInput" placeholder="Observações deste mês..." rows="3"></textarea>
+            <div class="modal-btns">
+              <button class="btn-cancel" id="cancelPhoto">Cancelar</button>
+              <button class="btn-confirm" id="confirmPhoto">Salvar</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== DIARY ===== -->
+    <section class="page" id="page-diary">
+      <div class="page-inner">
+        <div class="page-header">
+          <h2 class="page-title">Diário rápido 📖</h2>
+          <p class="page-sub" id="diaryDate">Hoje</p>
+        </div>
+
+        <div class="diary-form">
+          <div class="diary-field">
+            <label>😊 Como foi meu dia?</label>
+            <textarea id="diaryDay" class="diary-input" placeholder="Escreva sobre o seu dia..." rows="3"></textarea>
+          </div>
+          <div class="diary-field">
+            <label>⬆️ O que melhorei?</label>
+            <textarea id="diaryImproved" class="diary-input" placeholder="Quais avanços tive hoje..." rows="2"></textarea>
+          </div>
+          <div class="diary-field">
+            <label>🎯 O que preciso melhorar?</label>
+            <textarea id="diaryToImprove" class="diary-input" placeholder="Pontos a focar amanhã..." rows="2"></textarea>
+          </div>
+          <div class="diary-row">
+            <div class="diary-field diary-field--half">
+              <label>⭐ Nota do dia</label>
+              <div class="rating-stars" id="diaryRating">
+                <span data-v="1">⭐</span><span data-v="2">⭐</span><span data-v="3">⭐</span>
+                <span data-v="4">⭐</span><span data-v="5">⭐</span><span data-v="6">⭐</span>
+                <span data-v="7">⭐</span><span data-v="8">⭐</span><span data-v="9">⭐</span>
+                <span data-v="10">⭐</span>
+              </div>
+              <p class="rating-value" id="ratingValue">0/10</p>
+            </div>
+            <div class="diary-field diary-field--half">
+              <label>😄 Humor do dia</label>
+              <div class="mini-mood" id="diaryMood">
+                <span data-m="🤩">🤩</span><span data-m="😊">😊</span>
+                <span data-m="😐">😐</span><span data-m="😔">😔</span><span data-m="😩">😩</span>
+              </div>
+            </div>
+          </div>
+          <button class="save-diary-btn" id="saveDiaryBtn">💾 Salvar entrada</button>
+        </div>
+
+        <div class="diary-history">
+          <h3>Entradas anteriores 📚</h3>
+          <div id="diaryHistoryList"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== STUDIES ===== -->
+    <section class="page" id="page-studies">
+      <div class="page-inner">
+        <div class="page-header">
+          <h2 class="page-title">Estudos 📚</h2>
+          <p class="page-sub">Foco e consistência</p>
+        </div>
+
+        <div class="pomodoro-card">
+          <div class="pomodoro-mode-btns">
+            <button class="pomo-mode active" data-mins="25">Foco 25min</button>
+            <button class="pomo-mode" data-mins="5">Pausa 5min</button>
+            <button class="pomo-mode" data-mins="15">Pausa Longa</button>
+          </div>
+          <div class="pomodoro-display">
+            <svg class="pomodoro-ring" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="54" class="ring-bg"/>
+              <circle cx="60" cy="60" r="54" class="ring-fill" id="pomodoroRing"/>
+            </svg>
+            <div class="pomodoro-time" id="pomodoroTime">25:00</div>
+          </div>
+          <div class="pomodoro-btns">
+            <button class="pomo-btn pomo-start" id="pomodoroStart">▶ Iniciar</button>
+            <button class="pomo-btn pomo-reset" id="pomodoroReset">↺ Reset</button>
+          </div>
+          <p class="pomodoro-session" id="pomodoroSession">Sessão #1</p>
+        </div>
+
+        <div class="study-stats-row">
+          <div class="study-stat">
+            <div class="study-stat-icon">⏱️</div>
+            <p class="study-stat-val" id="studyToday">0h 0min</p>
+            <p class="study-stat-label">Hoje</p>
+          </div>
+          <div class="study-stat">
+            <div class="study-stat-icon">📆</div>
+            <p class="study-stat-val" id="studyWeek">0h 0min</p>
+            <p class="study-stat-label">Semana</p>
+          </div>
+          <div class="study-stat">
+            <div class="study-stat-icon">🏆</div>
+            <p class="study-stat-val" id="studyBest">0h 0min</p>
+            <p class="study-stat-label">Recorde</p>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3>📊 Foco da semana</h3>
+          <canvas id="studyChart" height="160"></canvas>
+        </div>
+
+        <!-- Log subject -->
+        <div class="subject-log-card">
+          <h3>📝 Registrar matéria</h3>
+          <div class="subject-form">
+            <input class="modal-input" type="text" id="subjectName" placeholder="Matéria estudada..." />
+            <input class="modal-input" type="number" id="subjectMinutes" placeholder="Minutos estudados" min="1" />
+            <button class="btn-confirm" id="logSubjectBtn">Registrar</button>
+          </div>
+          <div id="subjectsList" class="subjects-list"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section class="page" id="page-stats">
+      <div class="page-inner">
+        <div class="page-header">
+          <h2 class="page-title">Estatísticas 📊</h2>
+          <p class="page-sub">Visão geral da sua jornada</p>
+        </div>
+
+        <div class="stats-overview" id="statsOverview"></div>
+
+        <div class="chart-card">
+          <h3>📅 Calendário de consistência (30 dias)</h3>
+          <div class="consistency-grid" id="statsConsistencyGrid"></div>
+        </div>
+
+        <div class="chart-card">
+          <h3>📈 Evolução semanal</h3>
+          <canvas id="statsWeekChart" height="160"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h3>🏆 Ranking de hábitos</h3>
+          <div id="habitsRanking"></div>
+        </div>
+
+        <div class="chart-card">
+          <h3>😄 Histórico de humor</h3>
+          <canvas id="moodChart" height="120"></canvas>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== SETTINGS ===== -->
+    <section class="page" id="page-settings">
+      <div class="page-inner">
+        <div class="page-header">
+          <h2 class="page-title">Configurações ⚙️</h2>
+          <p class="page-sub">Personalize sua experiência</p>
+        </div>
+
+        <div class="settings-section">
+          <h3>👤 Perfil</h3>
+          <div class="setting-item">
+            <label>Seu nome</label>
+            <input class="modal-input" type="text" id="settingsName" placeholder="Como quer ser chamado?" />
+          </div>
+          <div class="setting-item">
+            <label>Emoji favorito</label>
+            <input class="modal-input" type="text" id="settingsEmoji" placeholder="🌟" maxlength="4" />
+          </div>
+          <button class="btn-confirm" id="saveProfileBtn">Salvar perfil</button>
+        </div>
+
+        <div class="settings-section">
+          <h3>🎨 Aparência</h3>
+          <div class="setting-item setting-item--toggle">
+            <label>Modo escuro</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="darkModeToggle" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3>💧 Meta de água</h3>
+          <div class="setting-item">
+            <label>Copos por dia</label>
+            <input class="modal-input" type="number" id="settingsWaterGoal" value="8" min="4" max="16" />
+          </div>
+          <button class="btn-confirm" id="saveWaterGoalBtn">Salvar meta</button>
+        </div>
+
+        <div class="settings-section danger-zone">
+          <h3>⚠️ Zona de perigo</h3>
+          <button class="btn-danger" id="clearDataBtn">🗑️ Limpar todos os dados</button>
+        </div>
+
+        <div class="settings-section">
+          <h3>ℹ️ Sobre</h3>
+          <p class="about-text">Projeto Sem Face No Espelho v1.0<br/>Sua jornada de evolução pessoal. 🌟<br/>Dados salvos localmente no seu dispositivo.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- TOAST NOTIFICATIONS -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal">
+    <h3 id="confirmTitle">Tem certeza?</h3>
+    <p id="confirmText">Esta ação não pode ser desfeita.</p>
+    <div class="modal-btns">
+      <button class="btn-cancel" id="confirmCancel">Cancelar</button>
+      <button class="btn-danger" id="confirmOk">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
